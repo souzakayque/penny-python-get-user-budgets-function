@@ -25,7 +25,8 @@ class ResponseData:
         self._json = {
             'statusCode': self._status_code,
             'headers': {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Access-Control-Allow-Origin': '*'
             },
             'body': json.dumps({
                 'message': self._message,

@@ -56,23 +56,15 @@ jobs:
         run: terraform init
 
       - name: Terraform Plan
-        env:
-          TF_LOG: DEBUG
-          TF_LOG_PATH: terraform-debug.log
         working-directory: ./infra
-        run: terraform plan -target=aws_lambda_function.penny_python_get_user_budgets_function -out=tfplan
+        run: terraform plan
 
       - name: Terraform Apply
         if: github.ref == 'refs/heads/main'
         working-directory: ./infra
         run: |
           for i in {1..5}; do
-            terraform apply -auto-approve && break || sleep 10
+            terraform apply -auto-approve && exit 0
+            sleep 10
           done
-
-      - name: Upload Logs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: terraform-logs
-          path: terraform-debug.log
+          exit 1

@@ -29,26 +29,12 @@ resource "aws_iam_policy" "penny_get_user_budgets_function_policy" {
         Resource = "arn:aws:logs:*:*:*"
       },
       {
-        Action = [
-          "s3:GetObject",
-          "s3:PutObject"
-        ]
-        Effect   = "Allow"
-        Resource = "arn:aws:s3:::penny-infra-s3-general-state/*"
-      },
-      {
+        # token validation (pennyutils.core.auth.validator)
         Action = [
           "lambda:InvokeFunction"
         ]
         Effect   = "Allow"
-        Resource = "arn:aws:lambda:us-east-2:730335418265:function:*"
-      },
-      {
-        Action = [
-          "sts:AssumeRole"
-        ]
-        Effect   = "Allow"
-        Resource = "*"
+        Resource = "arn:aws:lambda:us-east-2:730335418265:function:penny-java-decode-authorizer-function"
       },
       {
         Effect : "Allow",

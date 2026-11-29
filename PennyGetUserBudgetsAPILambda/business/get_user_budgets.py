@@ -1,26 +1,23 @@
 from datetime import datetime
+from typing import Any, Dict
+
 from pennyutils.domain.handlers.budget_handler import get_user_budgets
 
-def run(aws_payload):
+def run(aws_payload: Dict[str, Any], id_user: int) -> Dict[str, Any]:
     print(f'{datetime.now()} Starting AWS lambda function')
-    print(f'{datetime.now()} Body event: {aws_payload}')
+    print(f'{datetime.now()} id_user: {id_user}')
     try:
-        parameters = aws_payload.get("pathParameters") or {}
-        if 'id_user' not in parameters:
-            raise ValueError("Campo obrigatório ausente: id_user")
+        # without month and year the handler uses the current month
+        parameters = aws_payload.get("queryStringParameters") or {}
+        response = get_user_budgets(id_user, parameters.get('month'), parameters.get('year'))
 
-        try:
-            id_user = int(parameters['id_user'])
-        except (TypeError, ValueError):
-            raise ValueError("id_user inválido: deve ser um número inteiro.")
-        if id_user <= 0:
-            raise ValueError("id_user inválido: deve ser um número inteiro positivo.")
-
-        response = get_user_budgets(id_user)
-
-        print(f'Request OK: Response {response}')
+        print(f'Request OK: id_user={id_user}')
         return response
 
+    except ValueError as e:
+        # keeps the message readable for the frontend
+        print(f'Request Failed: Response {e}')
+        raise
     except Exception as e:
         print(f'Request Failed: Response {e}')
         raise ValueError(f"Ocorreu um erro inesperado: {e}")

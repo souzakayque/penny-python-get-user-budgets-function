@@ -49,8 +49,8 @@ variable "bucket_s3_general_state" {
 
 variable "private_subnet_ids" {
   description = "Lista de subnets privadas"
-  type = list(string)
-  default = ["subnet-01320cca0220aae1e"]
+  type        = list(string)
+  default     = ["subnet-01320cca0220aae1e"]
 }
 
 variable "vpc_id" {

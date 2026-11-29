@@ -1,3 +1,11 @@
+terraform {
+  backend "s3" {
+    bucket = "penny-infra-s3-general-state"
+    key    = "tfstate/penny-get-user-budgets-function/terraform.tfstate"
+    region = "us-east-2"
+  }
+}
+
 provider "aws" {
   region = var.aws_region
 }
